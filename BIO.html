@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Biodata</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body{
+            background-color: rgb(155, 231, 231);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">STUDENT BIODATA</h2>
+
+    <!-- HEADER SECTION -->
+    <div class="row align-items-center mb-4">
+        <div class="col-md-3 text-center">
+            <img src="C:\Users\C.MADHU SUDHAN NAIDU\OneDrive\Desktop\Documents\Pictures\image.jpg"
+                 class="img-thumbnail"
+                 alt="Passport size photograph of Madhu Sudhan Naidu"
+                 width="150">
+        </div>
+
+        <div class="col-md-9">
+            <p><strong>Name:</strong> Madhu Sudhan Naidu</p>
+            <p><strong>Register No:</strong> 192211226</p>
+            <p><strong>Age:</strong> 21</p>
+            <p><strong>Branch:</strong> Computer Science & Engineering</p>
+        </div>
+    </div>
+
+<!-- //personal data -->
+
+    <h4>Personal Details</h4>
+    <table class="table table-bordered">
+        <tr>
+            <td>Blood Group</td>
+            <td>
+                <select class="form-select w-50">
+                    <option selected>Select</option>
+                    <option>A+</option><option>A-</option>
+                    <option>B+</option><option>B-</option>
+                    <option>O+</option><option>O-</option>
+                    <option>AB+</option><option>AB-</option>
+                </select>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Hostel Student</td>
+            <td>
+                <input type="radio" name="hostel"> Yes
+                <input type="radio" name="hostel" class="ms-3"> No
+            </td>
+        </tr>
+
+        <tr>
+            <td>Address</td>
+            <td>
+                <textarea class="form-control" rows="3"></textarea>
+            </td>
+        </tr>
+    </table>
+
+    <!-- CERTIFICATIONS -->
+    <h4>Certifications</h4>
+    <ul>
+        <li>NPTEL – Programming in Java</li>
+        <li>NPTEL – Database Management Systems</li>
+        <li>Coursera – Introduction to Web Development</li>
+        <li>Infosys Springboard – Python Fundamentals</li>
+    </ul>
+
+    <!-- BUTTONS -->
+    <div class="text-center mt-4">
+        <button class="btn btn-success btn-lg">Submit</button>
+        <button class="btn btn-secondary btn-lg ms-3">Reset</button>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
