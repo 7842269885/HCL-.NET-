@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Data Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1467d3;
+            height: 100vh;
+            display: flex;
+        }
+        .split-container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+        }
+        .left-panel, .right-panel {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+        .left-panel {
+            background-color: #98e1fe;
+            border-right: 1px solid #ddd;
+        }
+        .right-panel {
+            background-color: #f4a7f0;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .student-display {
+            display: none;
+            background: rgb(167, 66, 179);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .student-display.show {
+            display: block;
+        }
+        .photo-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #4CAF50;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #333;
+        }
+        .info-value {
+            color: #666;
+        }
+        @media (max-width: 768px) {
+            .split-container {
+                flex-direction: column;
+            }
+            .left-panel, .right-panel {
+                height: 50vh;
+            }
+        }
+        .radio-group, .checkbox-group {
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .radio-label, .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 6px;
+            transition: background 0.2s;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .radio-label:hover, .checkbox-label:hover {
+            background-color: #f5f5f5;
+        }
+        .radio-custom, .checkbox-custom {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: all 0.2s;
+        }
+        .checkbox-custom {
+            border-radius: 4px;
+        }
+        .radio-label input[type="radio"]:checked + .radio-custom,
+        .checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
+            border-color: #4CAF50;
+            background-color: #4CAF50;
+        }
+        .radio-label input[type="radio"]:checked + .radio-custom::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .checkbox-label input[type="checkbox"]:checked + .checkbox-custom::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .radio-label input[type="radio"],
+        .checkbox-label input[type="checkbox"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="split-container">
+        <!-- Left: Input Form -->
+        <div class="left-panel">
+            <h2>Enter Student Details</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" placeholder="Student name" required>
+                </div>
+                <div class="form-group">
+                    <label for="rollno">Roll No:</label>
+                    <input type="text" id="rollno" placeholder="Student roll number" required>
+                </div>
+                <div class="form-group">
+                    <label for="course">Course:</label>
+                    <select id="course" required>
+                        <option value="">Select Course</option>
+                        <option value="B.Tech CSE">B.Tech CSE</option>
+                        <option value="B.Tech ECE">B.Tech ECE</option>
+                        <option value="B.Sc">B.Sc</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="nationality">Nationality:</label>
+                    <select id="nationality" required>
+                        <option value="">Select</option>
+                        <option value="Indian">Indian</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Date of Birth:</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <div class="form-group">
+                    <label>College:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="college" value="SIMATS" id="simats">
+                            <span class="radio-custom"></span>
+                            SAVEETHA INSTITUTE OF MEDICAL AND TECHNICAL SCIENCES
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="college" value="SEC(ANNA UNIVERSITY)" id="sec-anna">
+                            <span class="radio-custom"></span>
+                            SEC (ANNA UNIVERSITY)
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Skills:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="skills" value="Java" id="java">
+                            <span class="checkbox-custom"></span>
+                            Java
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="skills" value="Python" id="python">
+                            <span class="checkbox-custom"></span>
+                            Python
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="skills" value="SQL" id="sql">
+                            <span class="checkbox-custom"></span>
+                            SQL
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="skills" value="HTML/CSS" id="html">
+                            <span class="checkbox-custom"></span>
+                            HTML/CSS
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="skills" value="JavaScript" id="js">
+                            <span class="checkbox-custom"></span>
+                            JavaScript
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="photo">Photo:</label>
+                    <input type="file" id="photo" accept="image/*">
+                </div>
+                <button type="submit">Submit Details</button>
+            </form>
+        </div>
+
+        <!-- Right: Display Area -->
+        <div class="right-panel">
+            <h2>Student Data</h2>
+            <div id="studentDisplay" class="student-display">
+                <img id="displayPhoto" class="photo-preview" alt="Student Photo" style="display: none;">
+                <div class="info-row">
+                    <span class="info-label">Name:</span>
+                    <span class="info-value" id="displayName"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Roll No:</span>
+                    <span class="info-value" id="displayRollno"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Course:</span>
+                    <span class="info-value" id="displayCourse"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Nationality:</span>
+                    <span class="info-value" id="displayNationality"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">DOB:</span>
+                    <span class="info-value" id="displayDob"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">College:</span>
+                    <span class="info-value" id="displayCollege">Not Selected</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Skills:</span>
+                    <span class="info-value" id="displaySkills">None</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('studentForm');
+        const display = document.getElementById('studentDisplay');
+        const photoInput = document.getElementById('photo');
+        const displayPhoto = document.getElementById('displayPhoto');
+
+        // Photo preview on select
+        photoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    displayPhoto.src = e.target.result;
+                    displayPhoto.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Form submit
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get values
+            const name = document.getElementById('name').value;
+            const rollno = document.getElementById('rollno').value;
+            const course = document.getElementById('course').value;
+            const nationality = document.getElementById('nationality').value;
+            const dob = document.getElementById('dob').value;
+            const collegeRadios = document.querySelectorAll('input[name="college"]:checked');
+            const college = collegeRadios.length > 0 ? collegeRadios[0].value : 'Not Selected';
+            const skillsChecked = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(cb => cb.value);
+            const skills = skillsChecked.length > 0 ? skillsChecked.join(', ') : 'None';
+            
+            // Populate display
+            document.getElementById('displayName').textContent = name;
+            document.getElementById('displayRollno').textContent = rollno;
+            document.getElementById('displayCourse').textContent = course;
+            document.getElementById('displayNationality').textContent = nationality;
+            document.getElementById('displayDob').textContent = dob;
+            document.getElementById('displayCollege').textContent = college;
+            document.getElementById('displaySkills').textContent = skills;
+            
+            // Show display
+            display.classList.add('show');
+            
+            // Scroll to right
+            document.querySelector('.right-panel').scrollTop = 0;
+        });
+    </script>
+</body>
+</html>

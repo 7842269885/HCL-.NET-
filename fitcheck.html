@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MS NAIDU | Fitness & Growth</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("images/bg.jpg") center/cover no-repeat;
+    filter: blur(12px);
+    transform: scale(1.1);
+    z-index: -2;
+}
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #eee;
+            margin: 0;
+    background: transparent;
+
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            width: 240px;
+            height: 100vh;
+            background: #000;
+            padding: 30px 20px;
+        }
+
+        .sidebar img {
+            width: 120px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #aaa;
+            margin: 15px 0;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            color: #fff;
+            background-color:red;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 260px;
+            padding: 40px;
+        }
+
+        section {
+           padding: 80px 0;
+    border-bottom: 1px solid rgba(22, 176, 219, 0.1);
+    backdrop-filter: blur(4px);
+
+        }
+        section a:hover{
+            background-color: #c01515;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* Cards */
+        .card-custom {
+            background: #1a1a1a;
+            border: none;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+             transition: all 0.35s ease;
+             cursor: pointer;
+        }
+        .card-custom:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    background: rgba(13, 110, 253, 0.15);
+}
+.card-custom:hover i {
+    color: #bd2020;
+    transform: scale(1.2);
+}
+        
+        .card-custom i {
+            font-size: 30px;
+            color: #0d6efd;
+            margin-bottom: 10px;
+            transition: all 0.35s ease;
+        }
+
+        /* Progress */
+        .progress {
+            height: 8px;
+            background: #333;
+        }
+
+        .progress-bar {
+            background: #0d6efd;
+        }
+
+        /* Buttons */
+        .btn-custom {
+            background: #0d6efd;
+            color: #fff;
+            border-radius: 30px;
+            padding: 10px 25px;
+            border: none;
+        }
+
+        /* Responsive  */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                text-align: center;
+            }
+            .main {
+                margin-left: 0;
+            }
+        }
+        /* =========================
+   PROFILE COVER + TABS
+   ========================= */
+
+/* COVER IMAGE */
+.cover-image {
+    height: 260px;
+    background: url("images/over.jpg") center/cover no-repeat;
+    position: relative;
+}
+
+/* PROFILE HEADER */
+.profile-header {
+    position: relative;
+     z-index: 10;
+}
+
+
+.cover-image,
+.profile-info {
+    position: relative;
+    z-index: 11;
+}
+
+
+.profile-pic {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    object-fit: cover;
+}
+
+.profile-info h2 {
+    margin-top: 10px;
+    color: #fff;
+}
+
+.profile-info p {
+    color: #ccc;
+}
+
+/* TABS */
+.profile-tabs {
+    margin: 100px 0 40px;
+}
+
+.profile-tabs .tab-btn {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 16px;
+    margin: 0 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.profile-tabs .tab-btn:hover {
+    background: rgba(13,110,253,0.25);
+    color: #fff;
+}
+
+/* TAB CONTENT */
+.tab-content {
+    display: none;
+    margin-top: 40px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<!-- PROFILE HEADER -->
+<div class="main">
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-header">
+        <div class="cover-image"></div>
+
+        <div class="profile-info text-center">
+            <img src="images/madhu.jpg" class="profile-pic">
+            <h2>MS NAIDU</h2>
+            <p>Fitness & Growth</p>
+        </div>
+    </div>
+
+    <!-- NAV BUTTONS -->
+    <div class="profile-tabs text-center">
+        <button class="tab-btn" onclick="scrollToSection('home')">Home</button>
+        <button class="tab-btn" onclick="scrollToSection('about')">About</button>
+        <button class="tab-btn" onclick="scrollToSection('fit')">Fit Check</button>
+        <button class="tab-btn" onclick="scrollToSection('routine')">Routine</button>
+        <button class="tab-btn" onclick="scrollToSection('skills')">Skills</button>
+        <button class="tab-btn" onclick="scrollToSection('contact')">Contact</button>
+    </div>
+
+    <!-- SECTIONS -->
+    ...
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- HOME -->
+    <section id="home">
+        <h1>Building Discipline Through Fitness & Skills by
+            Madhu sudhan naidu
+        </h1>
+        <p>Student | Fitness Enthusiast | Self Improvement</p>
+        <button class="btn-custom mt-3">View My Routine</button>
+    </section>
+
+    <!-- about -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card-custom">
+                    <i class="fa fa-graduation-cap"></i>
+                    <p>CSE Student</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-custom">
+                    <i class="fa fa-dumbbell"></i>
+                    <p>Fitness Focused</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-custom">
+                    <i class="fa fa-brain"></i>
+                    <p>Discipline Mindset</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-custom">
+                    <i class="fa fa-location-dot"></i>
+                    <p>India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FIT CHECK -->
+    <section id="fit">
+        <h2>Fit Check</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card-custom">
+                    <i class="fa fa-shoe-prints"></i>
+                    <h3>8,500</h3>
+                    <p>Steps</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-custom">
+                    <i class="fa fa-fire"></i>
+                    <h3>420</h3>
+                    <p>Calories</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-custom">
+                    <i class="fa fa-clock"></i>
+                    <h3>45</h3>
+                    <p>Minutes</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-custom">
+                    <i class="fa fa-bed"></i>
+                    <h3>7</h3>
+                    <p>Sleep (hrs)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROUTINE -->
+    <section id="routine">
+        <h2>Workout Routine</h2>
+        <ul>
+            <li>🏃 Day 1 – Cardio + Core</li>
+            <li>🏋️ Day 2 – Chest & Arms</li>
+            <li>🧘 Day 3 – Mobility</li>
+            <li>🔥 Day 4 – HIIT</li>
+            <li>👟 Day 5 – Steps Focus</li>
+        </ul>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <h2>Skills</h2>
+
+        <p>HTML / CSS</p>
+        <div class="progress mb-3">
+            <div class="progress-bar" style="width:80%"></div>
+        </div>
+
+        <p>Java</p>
+        <div class="progress mb-3">
+            <div class="progress-bar" style="width:70%"></div>
+        </div>
+
+        <p>SQL</p>
+        <div class="progress mb-3">
+            <div class="progress-bar" style="width:65%"></div>
+        </div>
+
+        <p>ML Basics</p>
+        <div class="progress">
+            <div class="progress-bar" style="width:50%"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>Contact details</h2>
+        <p><i class="fa fa-envelope"></i> cmsnaiducheekati@gmail.com</p>
+        <p><i class="fa fa-phone"></i> +91 78422*****</p>
+        <p>
+            <i class="fab fa-linkedin"></i>
+            <i class="fab fa-instagram ms-3"></i>
+            <i class="fab fa-github ms-3"></i>
+        </p>
+    </section>
+
+</div>
+<script>
+function scrollToSection(id) {
+    const section = document.getElementById(id);
+    if (section) {
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+</script>
+
+
+</body>
+</html>
